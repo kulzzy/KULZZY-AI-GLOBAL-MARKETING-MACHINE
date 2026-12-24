@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="en">
+<!doctype html><html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07162d">
@@ -51,19 +50,235 @@ footer{text-align:center;color:#8092ab;padding:25px;font-size:12px}
 </form></div>
 <div class="card side"><h2>Campaign readiness</h2><p class="muted">This first release saves your campaign plan securely. Social publishing, media storage, AI generation and paid-ad connections will be added in later stages.</p><div class="notice">Social platforms require account authorisation and approved API access. Audience targeting options vary by platform and local rules.</div><h2 style="margin-top:20px">Next upgrades</h2><p class="muted">AI copy studio · Media library · Scheduling · Social connections · Analytics · Country reports</p></div>
 <div class="card full"><h2>Your campaigns</h2><div id="campaignList" class="muted">Loading campaigns…</div></div>
-</div></section></main><footer>Celebrating Lives Everyday · KULZZY AI GLOBAL MARKETING MACHINE</footer>
-<script>
-let registering=false, currentUser=null;
+</div></section></main><footer>Celebrating Lives Everyday · KULZZY AI GLOBAL MARKETING MACHINE</footer><script>
+let registering=false;
+let currentUser=null;
+
+/* CLOUDflare WORKER API CONNECTION */
+const API_BASE = "https://kulzzy-ai-global-marketing-machine.donshangti2.workers.dev";
+
+let sessionToken = sessionStorage.getItem("kulzzy_session_token") || "";
+
 const $=id=>document.getElementById(id);
-async function api(path,opts={}){const r=await fetch('/api'+path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||'Request failed');return d}
-function authMode(){registering=!registering;$('authTitle').textContent=registering?'Create your business account':'Welcome back';$('authBtn').textContent=registering?'Create account':'Sign in';$('registerFields').classList.toggle('hidden',!registering);$('switchText').textContent=registering?'Already have an account?':'New here?';$('switchAuth').textContent=registering?'Sign in':'Create an account';$('password').autocomplete=registering?'new-password':'current-password';$('authMsg').textContent=''}
-$('switchAuth').onclick=e=>{e.preventDefault();authMode()};
-$('authBtn').onclick=async()=>{try{$('authMsg').textContent='Please wait…';const body={email:$('email').value,password:$('password').value};if(registering)body.businessName=$('business').value;const d=await api(registering?'/register':'/login',{method:'POST',body:JSON.stringify(body)});currentUser=d.user;showDashboard()}catch(e){$('authMsg').textContent=e.message}};
-$('logoutBtn').onclick=async()=>{try{await api('/logout',{method:'POST'})}catch{}location.reload()};
-function showDashboard(){ $('auth').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('accountType').textContent=currentUser.role==='admin'?'Admin':'Client';loadCampaigns()}
-async function loadCampaigns(){try{const d=await api('/campaigns');$('campaignCount').textContent=d.campaigns.length;$('campaignList').innerHTML=d.campaigns.length?d.campaigns.map(c=>`<div class="campaign"><strong>${esc(c.name)}</strong><div class="muted">${esc(c.objective)} · ${esc(c.target_type)} · ${esc(c.duration)} · ${new Date(c.created_at).toLocaleDateString()}</div><div>${(c.platforms||[]).map(p=>`<span class="pill">${esc(p)}</span>`).join('')}</div></div>`).join(''):'No campaigns yet. Create your first campaign above.'}catch(e){$('campaignList').textContent=e.message}}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('targetType').onchange=()=>{$('continentWrap').classList.toggle('hidden',$('targetType').value!=='continent');$('countryWrap').classList.toggle('hidden',$('targetType').value!=='countries')};
-$('createCampaign').onsubmit=async e=>{e.preventDefault();$('campaignMsg').textContent='Saving…';const target=$('targetType').value;const continents=[...document.querySelectorAll('#continents input:checked')].map(x=>x.value);const platforms=[...document.querySelectorAll('input[name=platform]:checked')].map(x=>x.value);try{await api('/campaigns',{method:'POST',body:JSON.stringify({name:$('campaignName').value,objective:$('objective').value,duration:$('duration').value,targetType:target,continents,countries:$('countries').value.split(',').map(x=>x.trim()).filter(Boolean),language:$('language').value,ageRange:$('age').value,interests:$('interests').value,platforms,brief:$('brief').value})});$('campaignMsg').textContent='Campaign saved successfully.';e.target.reset();$('targetType').dispatchEvent(new Event('change'));loadCampaigns()}catch(err){$('campaignMsg').textContent=err.message}};
-(async()=>{try{const d=await api('/me');currentUser=d.user;showDashboard()}catch{}})();
-</script></body></html>
+
+async function api(path,opts={}) {
+  const headers = {
+    "Content-Type":"application/json",
+    ...(opts.headers || {})
+  };
+
+  if(sessionToken) {
+    headers.Authorization = "Bearer " + sessionToken;
+  }
+
+  const response = await fetch(API_BASE + "/api" + path, {
+    ...opts,
+    headers,
+    credentials:"omit"
+  });
+
+  let data={};
+
+  try {
+    data=await response.json();
+  } catch {}
+
+  if(!response.ok) {
+    if(response.status===401) {
+      sessionToken="";
+      sessionStorage.removeItem("kulzzy_session_token");
+    }
+
+    throw Error(data.error || "Request failed");
+  }
+
+  return data;
+}
+
+function saveSession(data) {
+  if(data.sessionToken) {
+    sessionToken=data.sessionToken;
+    sessionStorage.setItem("kulzzy_session_token",sessionToken);
+  }
+}
+
+function authMode() {
+  registering=!registering;
+  $('authTitle').textContent=registering?'Create your business account':'Welcome back';
+  $('authBtn').textContent=registering?'Create account':'Sign in';
+  $('registerFields').classList.toggle('hidden',!registering);
+  $('switchText').textContent=registering?'Already have an account?':'New here?';
+  $('switchAuth').textContent=registering?'Sign in':'Create an account';
+  $('password').autocomplete=registering?'new-password':'current-password';
+  $('authMsg').textContent='';
+}
+
+$('switchAuth').onclick=e=>{
+  e.preventDefault();
+  authMode();
+};
+
+$('authBtn').onclick=async()=>{
+  const button=$('authBtn');
+
+  try {
+    button.disabled=true;
+    $('authMsg').textContent='Please wait…';
+
+    const body={
+      email:$('email').value.trim(),
+      password:$('password').value
+    };
+
+    if(registering) {
+      body.businessName=$('business').value.trim();
+    }
+
+    const data=await api(
+      registering?'/register':'/login',
+      {
+        method:'POST',
+        body:JSON.stringify(body)
+      }
+    );
+
+    saveSession(data);
+    currentUser=data.user;
+    showDashboard();
+
+  } catch(e) {
+    $('authMsg').textContent=e.message;
+  } finally {
+    button.disabled=false;
+  }
+};
+
+$('logoutBtn').onclick=async()=>{
+  try {
+    await api('/logout',{method:'POST'});
+  } catch(e) {}
+
+  sessionToken="";
+  sessionStorage.removeItem("kulzzy_session_token");
+  currentUser=null;
+  location.reload();
+};
+
+function showDashboard() {
+  $('auth').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  $('accountType').textContent=currentUser.role==='admin'?'Admin':'Client';
+  loadCampaigns();
+}
+
+async function loadCampaigns() {
+  try {
+    const data=await api('/campaigns');
+
+    $('campaignCount').textContent=data.campaigns.length;
+
+    $('campaignList').innerHTML=data.campaigns.length
+      ?data.campaigns.map(c=>`
+        <div class="campaign">
+          <strong>${esc(c.name)}</strong>
+          <div class="muted">
+            ${esc(c.objective)} ·
+            ${esc(c.target_type)} ·
+            ${esc(c.duration)} ·
+            ${new Date(c.created_at).toLocaleDateString()}
+          </div>
+          <div>
+            ${(c.platforms||[]).map(p=>`<span class="pill">${esc(p)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('')
+      :'No campaigns yet. Create your first campaign above.';
+
+  } catch(e) {
+    $('campaignList').textContent=e.message;
+  }
+}
+
+function esc(s) {
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+$('targetType').onchange=()=>{
+  $('continentWrap').classList.toggle(
+    'hidden',
+    $('targetType').value!=='continent'
+  );
+
+  $('countryWrap').classList.toggle(
+    'hidden',
+    $('targetType').value!=='countries'
+  );
+};
+
+$('createCampaign').onsubmit=async e=>{
+  e.preventDefault();
+
+  $('campaignMsg').textContent='Saving…';
+
+  const target=$('targetType').value;
+
+  const continents=[
+    ...document.querySelectorAll('#continents input:checked')
+  ].map(x=>x.value);
+
+  const platforms=[
+    ...document.querySelectorAll('input[name=platform]:checked')
+  ].map(x=>x.value);
+
+  try {
+    await api('/campaigns',{
+      method:'POST',
+      body:JSON.stringify({
+        name:$('campaignName').value,
+        objective:$('objective').value,
+        duration:$('duration').value,
+        targetType:target,
+        continents,
+        countries:$('countries').value.split(',').map(x=>x.trim()).filter(Boolean),
+        language:$('language').value,
+        ageRange:$('age').value,
+        interests:$('interests').value,
+        platforms,
+        brief:$('brief').value
+      })
+    });
+
+    $('campaignMsg').textContent='Campaign saved successfully.';
+
+    e.target.reset();
+    $('targetType').dispatchEvent(new Event('change'));
+    loadCampaigns();
+
+  } catch(err) {
+    $('campaignMsg').textContent=err.message;
+  }
+};
+
+/* RESTORE EXISTING SESSION */
+(async()=>{
+  if(!sessionToken) return;
+
+  try {
+    const data=await api('/me');
+    currentUser=data.user;
+    showDashboard();
+
+  } catch(e) {
+    sessionToken="";
+    sessionStorage.removeItem("kulzzy_session_token");
+  }
+})();
+</script></body>
+</html>
