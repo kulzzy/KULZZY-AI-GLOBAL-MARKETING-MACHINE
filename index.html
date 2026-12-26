@@ -121,18 +121,26 @@ box-shadow:0 12px 30px #0002;
 }
 
 .stat{grid-column:span 3}
+
 .stat strong{
 font-size:27px;
 color:var(--gold2);
 display:block;
 }
-.stat span{color:var(--muted);font-size:13px}
+
+.stat span{
+color:var(--muted);
+font-size:13px;
+}
 
 .wide{grid-column:span 8}
 .side{grid-column:span 4}
 .full{grid-column:1/-1}
 
-h2{font-size:17px;margin:0 0 15px}
+h2{
+font-size:17px;
+margin:0 0 15px;
+}
 
 label{
 display:block;
@@ -151,7 +159,10 @@ color:var(--text);
 outline:none;
 }
 
-textarea{min-height:90px;resize:vertical}
+textarea{
+min-height:90px;
+resize:vertical;
+}
 
 .row{
 display:grid;
@@ -251,6 +262,28 @@ color:var(--gold2);
 font-weight:bold;
 }
 
+.product-status{
+margin-top:12px;
+padding:9px;
+background:#102746;
+border-radius:7px;
+font-size:12px;
+font-weight:bold;
+}
+
+.product-status.published{
+color:#8ee5a1;
+}
+
+.product-status.private{
+color:var(--gold2);
+}
+
+.publish-button{
+width:100%;
+margin-top:10px;
+}
+
 footer{
 text-align:center;
 color:#8092ab;
@@ -280,6 +313,7 @@ header{padding:14px 5%}
 KULZZY <span style="color:#fff">AI</span>
 <small>GLOBAL MARKETING MACHINE</small>
 </div>
+
 <div id="topActions">
 <button class="secondary hidden" id="logoutBtn">Sign out</button>
 </div>
@@ -985,7 +1019,7 @@ $("campaignMsg").textContent=err.message;
 // ==========================================
 
 
-// LOAD SAVED PRODUCTS
+// LOAD SAVED PRODUCTS WITH PUBLISHING CONTROLS
 
 async function loadProducts(){
 
@@ -1009,7 +1043,11 @@ list.innerHTML=`
 
 <div class="product-grid">
 
-${products.map(p=>`
+${products.map(p=>{
+
+const isPublic=Number(p.is_public)===1;
+
+return `
 
 <article class="product-item">
 
@@ -1031,9 +1069,25 @@ View product link
 </a>
 `:""}
 
+<div class="product-status ${isPublic?"published":"private"}">
+${isPublic?"PUBLISHED":"PRIVATE PRODUCT"}
+</div>
+
+<button
+type="button"
+class="${isPublic?"secondary":""} publish-button"
+data-publish-id="${esc(p.id)}"
+data-publish-status="${isPublic?1:0}">
+
+${isPublic?"UNPUBLISH PRODUCT":"PUBLISH PRODUCT"}
+
+</button>
+
 </article>
 
-`).join("")}
+`;
+
+}).join("")}
 
 </div>
 
@@ -1046,6 +1100,61 @@ list.textContent=e.message;
 }
 
 }
+
+
+// PUBLISH OR UNPUBLISH A PRODUCT
+
+$("productList").addEventListener("click",async e=>{
+
+const button=e.target.closest("[data-publish-id]");
+
+if(!button)return;
+
+const productId=button.dataset.publishId;
+
+const currentStatus=Number(button.dataset.publishStatus);
+
+const newStatus=currentStatus===1?0:1;
+
+const originalText=button.textContent;
+
+button.disabled=true;
+button.textContent="PLEASE WAIT...";
+
+try{
+
+const result=await api("/products/publish",{
+
+method:"POST",
+
+body:JSON.stringify({
+
+productId:productId,
+
+isPublic:newStatus
+
+})
+
+});
+
+if(!result.success){
+
+throw Error(result.error||"Unable to update product.");
+
+}
+
+await loadProducts();
+
+}catch(err){
+
+alert(err.message);
+
+button.disabled=false;
+button.textContent=originalText;
+
+}
+
+});
 
 
 // UPLOAD PRODUCT IMAGE AND SAVE PRODUCT
@@ -1092,8 +1201,6 @@ button.disabled=true;
 
 try{
 
-// UPLOAD IMAGE TO CLOUDINARY
-
 status.textContent="Uploading product image…";
 
 const uploadData=new FormData();
@@ -1123,9 +1230,6 @@ throw Error(uploaded.error?.message||"Cloudinary image upload failed.");
 
 }
 
-
-// SAVE PRODUCT DETAILS TO YOUR WORKER
-
 status.textContent="Image uploaded. Saving product details…";
 
 await api("/products",{
@@ -1153,7 +1257,6 @@ cloudinaryPublicId:uploaded.public_id||""
 })
 
 });
-
 
 status.textContent="Product uploaded and saved successfully!";
 
