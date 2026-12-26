@@ -1,61 +1,582 @@
-<!doctype html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07162d">
 <title>KULZZY AI GLOBAL MARKETING MACHINE</title>
+
 <style>
-:root{--navy:#07162d;--panel:#0d2140;--panel2:#10294c;--gold:#d8b45a;--gold2:#f1d88d;--text:#f5f2e9;--muted:#aebbd0;--line:#233b5e;--red:#c83b46}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#142d4e 0,transparent 40%),var(--navy);color:var(--text);font:15px/1.5 Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07162ded;backdrop-filter:blur(12px);z-index:5}
-.brand{font-weight:800;letter-spacing:1px;color:var(--gold2)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-button,.btn{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#182238;font-weight:700;cursor:pointer}
-button.secondary{background:#183456;color:var(--text);border:1px solid #345276}button:disabled{opacity:.5;cursor:not-allowed}
-.wrap{max-width:1200px;margin:0 auto;padding:28px 5% 60px}.hero{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:12px 0 26px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#102746,#0b1d37);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 12px 30px #0002}.stat{grid-column:span 3}.stat strong{font-size:27px;color:var(--gold2);display:block}.stat span{color:var(--muted);font-size:13px}.wide{grid-column:span 8}.side{grid-column:span 4}.full{grid-column:1/-1}
-h2{font-size:17px;margin:0 0 15px}label{display:block;color:#d9e1ed;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #345071;border-radius:8px;background:#081a31;color:var(--text);outline:none}textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:flex;flex-wrap:wrap;gap:10px}.checks label{display:flex;align-items:center;gap:7px;background:#0a1b32;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0}.checks input{width:auto}
-.muted{color:var(--muted)}.notice{padding:12px;border-radius:9px;background:#132b49;border-left:3px solid var(--gold);color:#dbe5f2;font-size:13px;margin:12px 0}
-#auth{max-width:460px;margin:40px auto}.hidden{display:none!important}.campaign{border-top:1px solid var(--line);padding:13px 0}.pill{display:inline-block;font-size:11px;padding:4px 8px;border-radius:20px;background:#183858;color:var(--gold2);margin-right:5px}
-footer{text-align:center;color:#8092ab;padding:25px;font-size:12px}
-@media(max-width:800px){.stat{grid-column:span 6}.wide,.side{grid-column:1/-1}.hero{display:block}.hero button{margin-top:16px}}
-@media(max-width:480px){.stat{grid-column:span 12}.row{grid-template-columns:1fr}header{padding:14px 5%}}
-</style></head>
+:root{
+--navy:#07162d;
+--panel:#0d2140;
+--gold:#d8b45a;
+--gold2:#f1d88d;
+--text:#f5f2e9;
+--muted:#aebbd0;
+--line:#233b5e;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at top right,#142d4e 0,transparent 40%),var(--navy);
+color:var(--text);
+font:15px/1.5 Arial,sans-serif;
+}
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px 5%;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+background:#07162ded;
+backdrop-filter:blur(12px);
+z-index:5;
+}
+
+.brand{
+font-weight:800;
+letter-spacing:1px;
+color:var(--gold2);
+}
+
+.brand small{
+display:block;
+color:var(--muted);
+font-size:10px;
+letter-spacing:2px;
+}
+
+button,.btn{
+border:0;
+border-radius:9px;
+padding:11px 16px;
+background:linear-gradient(135deg,var(--gold2),var(--gold));
+color:#182238;
+font-weight:700;
+cursor:pointer;
+}
+
+button.secondary{
+background:#183456;
+color:var(--text);
+border:1px solid #345276;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.wrap{
+max-width:1200px;
+margin:0 auto;
+padding:28px 5% 60px;
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+gap:20px;
+align-items:center;
+margin:12px 0 26px;
+}
+
+.eyebrow{
+color:var(--gold);
+font-size:11px;
+letter-spacing:2px;
+font-weight:bold;
+}
+
+.hero h1{
+font-size:clamp(25px,4vw,39px);
+line-height:1.1;
+margin:8px 0;
+}
+
+.hero p{
+color:var(--muted);
+max-width:650px;
+margin:0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(12,1fr);
+gap:16px;
+}
+
+.card{
+background:linear-gradient(145deg,#102746,#0b1d37);
+border:1px solid var(--line);
+border-radius:15px;
+padding:20px;
+box-shadow:0 12px 30px #0002;
+}
+
+.stat{grid-column:span 3}
+.stat strong{
+font-size:27px;
+color:var(--gold2);
+display:block;
+}
+.stat span{color:var(--muted);font-size:13px}
+
+.wide{grid-column:span 8}
+.side{grid-column:span 4}
+.full{grid-column:1/-1}
+
+h2{font-size:17px;margin:0 0 15px}
+
+label{
+display:block;
+color:#d9e1ed;
+font-size:13px;
+margin:12px 0 6px;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+border:1px solid #345071;
+border-radius:8px;
+background:#081a31;
+color:var(--text);
+outline:none;
+}
+
+textarea{min-height:90px;resize:vertical}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.checks{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.checks label{
+display:flex;
+align-items:center;
+gap:7px;
+background:#0a1b32;
+padding:8px 10px;
+border:1px solid var(--line);
+border-radius:8px;
+margin:0;
+}
+
+.checks input{width:auto}
+
+.muted{color:var(--muted)}
+
+.notice{
+padding:12px;
+border-radius:9px;
+background:#132b49;
+border-left:3px solid var(--gold);
+color:#dbe5f2;
+font-size:13px;
+margin:12px 0;
+}
+
+#auth{
+max-width:460px;
+margin:40px auto;
+}
+
+.hidden{display:none!important}
+
+.campaign{
+border-top:1px solid var(--line);
+padding:13px 0;
+}
+
+.pill{
+display:inline-block;
+font-size:11px;
+padding:4px 8px;
+border-radius:20px;
+background:#183858;
+color:var(--gold2);
+margin-right:5px;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+gap:12px;
+margin-top:15px;
+}
+
+.product-item{
+background:#081a31;
+border:1px solid #345071;
+border-radius:10px;
+padding:12px;
+overflow:hidden;
+}
+
+.product-item img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:7px;
+background:#102746;
+}
+
+.product-item strong{
+display:block;
+margin-top:9px;
+}
+
+.product-item p{
+color:var(--muted);
+font-size:13px;
+overflow-wrap:anywhere;
+}
+
+.product-item .price{
+color:var(--gold2);
+font-weight:bold;
+}
+
+footer{
+text-align:center;
+color:#8092ab;
+padding:25px;
+font-size:12px;
+}
+
+@media(max-width:800px){
+.stat{grid-column:span 6}
+.wide,.side{grid-column:1/-1}
+.hero{display:block}
+.hero button{margin-top:16px}
+}
+
+@media(max-width:480px){
+.stat{grid-column:span 12}
+.row{grid-template-columns:1fr}
+header{padding:14px 5%}
+}
+</style>
+</head>
+
 <body>
-<header><div class="brand">KULZZY <span style="color:#fff">AI</span><small>GLOBAL MARKETING MACHINE</small></div><div id="topActions"><button class="secondary hidden" id="logoutBtn">Sign out</button></div></header>
+
+<header>
+<div class="brand">
+KULZZY <span style="color:#fff">AI</span>
+<small>GLOBAL MARKETING MACHINE</small>
+</div>
+<div id="topActions">
+<button class="secondary hidden" id="logoutBtn">Sign out</button>
+</div>
+</header>
+
 <main class="wrap">
+
+<!-- LOGIN AND REGISTRATION -->
+
 <section id="auth" class="card">
-<div class="eyebrow">YOUR GLOBAL GROWTH STARTS HERE</div><h1 id="authTitle">Welcome back</h1><p class="muted">Sign in or create a business account to manage campaigns.</p>
-<div id="registerFields" class="hidden"><label>Business / organisation name</label><input id="business" placeholder="Your business name"></div>
-<label>Email address</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com">
-<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+
+<div class="eyebrow">YOUR GLOBAL GROWTH STARTS HERE</div>
+
+<h1 id="authTitle">Welcome back</h1>
+
+<p class="muted">
+Sign in or create a business account to manage campaigns.
+</p>
+
+<div id="registerFields" class="hidden">
+<label>Business / organisation name</label>
+<input id="business" placeholder="Your business name">
+</div>
+
+<label>Email address</label>
+<input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+
+<label>Password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+
 <button id="authBtn" style="width:100%;margin-top:18px">Sign in</button>
-<p class="muted" style="text-align:center"><span id="switchText">New here?</span> <a href="#" id="switchAuth" style="color:var(--gold2)">Create an account</a></p>
+
+<p class="muted" style="text-align:center">
+<span id="switchText">New here?</span>
+<a href="#" id="switchAuth" style="color:var(--gold2)">Create an account</a>
+</p>
+
 <div id="authMsg" class="muted" role="status"></div>
+
 </section>
+
+
+<!-- DASHBOARD -->
+
 <section id="dashboard" class="hidden">
-<div class="hero"><div><div class="eyebrow">CAMPAIGN CONTROL CENTRE</div><h1>Market beyond borders.</h1><p>Prepare campaigns, define your audience and organise your global marketing activity from one place.</p></div><button onclick="document.getElementById('campaignForm').scrollIntoView({behavior:'smooth'})">＋ Create campaign</button></div>
+
+<div class="hero">
+<div>
+<div class="eyebrow">GLOBAL SOCIAL MEDIA DISTRIBUTION MACHINE</div>
+<h1>Upload once. Distribute worldwide.</h1>
+<p>
+Manage products, prepare campaigns and organise your international marketing activities from one place.
+</p>
+</div>
+
+<button onclick="document.getElementById('productLibrary').scrollIntoView({behavior:'smooth'})">
+＋ Upload product
+</button>
+</div>
+
 <div class="grid">
-<div class="card stat"><strong id="campaignCount">0</strong><span>Total campaigns</span></div><div class="card stat"><strong>Global</strong><span>Targeting options</span></div><div class="card stat"><strong>AI-ready</strong><span>Creative assistance</span></div><div class="card stat"><strong id="accountType">Client</strong><span>Account type</span></div>
-<div class="card wide" id="campaignForm"><h2>Create a campaign</h2>
+
+<div class="card stat">
+<strong id="campaignCount">0</strong>
+<span>Total campaigns</span>
+</div>
+
+<div class="card stat">
+<strong>Global</strong>
+<span>Targeting options</span>
+</div>
+
+<div class="card stat">
+<strong>AI-ready</strong>
+<span>Marketing assistance</span>
+</div>
+
+<div class="card stat">
+<strong id="accountType">Client</strong>
+<span>Account type</span>
+</div>
+
+
+<!-- CAMPAIGN CREATION -->
+
+<div class="card wide" id="campaignForm">
+
+<h2>Create a campaign</h2>
+
 <form id="createCampaign">
-<label>Campaign name</label><input id="campaignName" required maxlength="100" placeholder="e.g. Summer product launch">
-<div class="row"><div><label>Campaign objective</label><select id="objective"><option>Brand awareness</option><option>Website traffic</option><option>Leads and enquiries</option><option>Sales and conversions</option><option>Community growth</option></select></div><div><label>Campaign duration</label><select id="duration"><option>1 week</option><option>2 weeks</option><option>30 days</option><option>60 days</option><option>90 days</option><option>Custom schedule</option></select></div></div>
-<label>Target location</label><select id="targetType"><option value="worldwide">Worldwide</option><option value="continent">One or more continents</option><option value="countries">Selected countries</option></select>
-<div id="continentWrap" class="hidden"><label>Continents</label><div class="checks" id="continents"><label><input type="checkbox" value="Africa">Africa</label><label><input type="checkbox" value="Asia">Asia</label><label><input type="checkbox" value="Europe">Europe</label><label><input type="checkbox" value="North America">North America</label><label><input type="checkbox" value="South America">South America</label><label><input type="checkbox" value="Oceania">Oceania</label></div></div>
-<div id="countryWrap" class="hidden"><label>Countries (enter comma-separated names)</label><input id="countries" placeholder="Nigeria, Ghana, United Kingdom, Canada"></div>
-<div class="row"><div><label>Audience language</label><input id="language" placeholder="e.g. English, French"></div><div><label>Age range (where supported)</label><select id="age"><option>All eligible ages</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55+</option></select></div></div>
-<label>Audience interests</label><input id="interests" placeholder="e.g. fashion, technology, music">
-<label>Platforms to use</label><div class="checks"><label><input type="checkbox" name="platform" value="Facebook">Facebook</label><label><input type="checkbox" name="platform" value="Instagram">Instagram</label><label><input type="checkbox" name="platform" value="TikTok">TikTok</label><label><input type="checkbox" name="platform" value="YouTube">YouTube</label><label><input type="checkbox" name="platform" value="X">X</label><label><input type="checkbox" name="platform" value="LinkedIn">LinkedIn</label></div>
-<label>Campaign brief</label><textarea id="brief" placeholder="Describe what you are promoting, who it is for and what action people should take."></textarea>
-<button type="submit" style="margin-top:15px">Save campaign</button><div id="campaignMsg" class="muted" role="status"></div>
-</form></div>
-<div class="card side"><h2>Campaign readiness</h2><p class="muted">This first release saves your campaign plan securely. Social publishing, media storage, AI generation and paid-ad connections will be added in later stages.</p><div class="notice">Social platforms require account authorisation and approved API access. Audience targeting options vary by platform and local rules.</div><h2 style="margin-top:20px">Next upgrades</h2><p class="muted">AI copy studio · Media library · Scheduling · Social connections · Analytics · Country reports</p></div>
+
+<label>Campaign name</label>
+<input id="campaignName" required maxlength="100" placeholder="e.g. Summer product launch">
+
+<div class="row">
+
+<div>
+<label>Campaign objective</label>
+<select id="objective">
+<option>Brand awareness</option>
+<option>Website traffic</option>
+<option>Leads and enquiries</option>
+<option>Sales and conversions</option>
+<option>Community growth</option>
+</select>
+</div>
+
+<div>
+<label>Campaign duration</label>
+<select id="duration">
+<option>1 week</option>
+<option>2 weeks</option>
+<option>30 days</option>
+<option>60 days</option>
+<option>90 days</option>
+<option>Custom schedule</option>
+</select>
+</div>
+
+</div>
+
+<label>Target location</label>
+
+<select id="targetType">
+<option value="worldwide">Worldwide</option>
+<option value="continent">One or more continents</option>
+<option value="countries">Selected countries</option>
+</select>
+
+<div id="continentWrap" class="hidden">
+
+<label>Continents</label>
+
+<div class="checks" id="continents">
+<label><input type="checkbox" value="Africa">Africa</label>
+<label><input type="checkbox" value="Asia">Asia</label>
+<label><input type="checkbox" value="Europe">Europe</label>
+<label><input type="checkbox" value="North America">North America</label>
+<label><input type="checkbox" value="South America">South America</label>
+<label><input type="checkbox" value="Oceania">Oceania</label>
+</div>
+
+</div>
+
+<div id="countryWrap" class="hidden">
+<label>Countries (comma-separated)</label>
+<input id="countries" placeholder="Nigeria, Ghana, United Kingdom, Canada">
+</div>
+
+<div class="row">
+
+<div>
+<label>Audience language</label>
+<input id="language" placeholder="e.g. English, French">
+</div>
+
+<div>
+<label>Age range (where supported)</label>
+<select id="age">
+<option>All eligible ages</option>
+<option>18–24</option>
+<option>25–34</option>
+<option>35–44</option>
+<option>45–54</option>
+<option>55+</option>
+</select>
+</div>
+
+</div>
+
+<label>Audience interests</label>
+<input id="interests" placeholder="e.g. fashion, technology, music">
+
+<label>Platforms to use</label>
+
+<div class="checks">
+<label><input type="checkbox" name="platform" value="Facebook">Facebook</label>
+<label><input type="checkbox" name="platform" value="Instagram">Instagram</label>
+<label><input type="checkbox" name="platform" value="TikTok">TikTok</label>
+<label><input type="checkbox" name="platform" value="YouTube">YouTube</label>
+<label><input type="checkbox" name="platform" value="X">X</label>
+<label><input type="checkbox" name="platform" value="LinkedIn">LinkedIn</label>
+</div>
+
+<label>Campaign brief</label>
+<textarea id="brief" placeholder="Describe what you are promoting, who it is for and what action people should take."></textarea>
+
+<button type="submit" style="margin-top:15px">Save campaign</button>
+
+<div id="campaignMsg" class="muted" role="status"></div>
+
+</form>
+</div>
+
+
+<div class="card side">
+
+<h2>Campaign readiness</h2>
+
+<p class="muted">
+Your campaigns can be saved securely. Social publishing requires platform account authorisation and approved API access.
+</p>
+
+<div class="notice">
+Some platforms permit direct publishing while others require business accounts, API approval or manual sharing.
+</div>
+
+<h2 style="margin-top:20px">Platform expansion</h2>
+
+<p class="muted">
+Facebook · Instagram · TikTok · YouTube · X · LinkedIn · WhatsApp Business · Telegram · Google Business Profile · Pinterest · Threads and more.
+</p>
+
+</div>
+
+
+<!-- PRODUCT UPLOAD CENTRE -->
+
+<div class="card full" id="productLibrary">
+
+<h2>Global Product Distribution — Product Upload Centre</h2>
+
+<p class="muted">
+Upload your product once. Save its image and information in your account, ready for future distribution to connected platforms.
+</p>
+
+<form id="productForm">
+
+<label>Product name</label>
+<input id="productTitle" required maxlength="180" placeholder="Enter product or service name">
+
+<div class="row">
+
+<div>
+<label>Product price</label>
+<input id="productPrice" maxlength="40" placeholder="e.g. 25.00">
+</div>
+
+<div>
+<label>Currency</label>
+<select id="productCurrency">
+<option>USD</option>
+<option>NGN</option>
+<option>GBP</option>
+<option>EUR</option>
+<option>CAD</option>
+<option>AUD</option>
+<option>GHS</option>
+</select>
+</div>
+
+</div>
+
+<label>Product website / checkout link (optional)</label>
+<input id="productUrl" type="url" placeholder="https://...">
+
+<label>Product description</label>
+<textarea id="productDescription" maxlength="5000" placeholder="Describe your product, its benefits and important details."></textarea>
+
+<label>Product image (maximum 10 MB)</label>
+<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+
+<div class="notice">
+Supported image formats: JPG, PNG and WebP. Maximum image size: 10 MB.
+</div>
+
+<button id="saveProductBtn" type="submit" style="margin-top:12px">
+Upload and Save Product
+</button>
+
+<div id="productStatus" class="muted" role="status" style="margin-top:10px"></div>
+
+</form>
+
+<h2 style="margin-top:24px">Your saved products</h2>
+
+<div id="productList" class="muted">
+Your uploaded products will appear here.
+</div>
+
+</div>
+
+
+<!-- AI CUSTOMER ACQUISITION PLANNER -->
+
 <div class="card full" id="acquisitionPlanner">
+
 <h2>AI Customer Acquisition Planner</h2>
-<p class="muted">Tell the AI about your business. It will help you identify potential customers, reach suitable markets and convert enquiries into sales.</p>
+
+<p class="muted">
+Tell the AI about your business. It will help you identify potential customers, reach suitable markets and convert enquiries into sales.
+</p>
 
 <form id="acquisitionForm">
 
 <div class="row">
+
 <div>
 <label>Business industry</label>
 <input id="aiIndustry" required placeholder="e.g. Fashion, technology, education">
@@ -65,12 +586,14 @@ footer{text-align:center;color:#8092ab;padding:25px;font-size:12px}
 <label>Product or service</label>
 <input id="aiProduct" required placeholder="What do you sell or offer?">
 </div>
+
 </div>
 
 <label>Who do you want as customers?</label>
 <input id="aiCustomers" placeholder="e.g. parents, retailers, companies">
 
 <div class="row">
+
 <div>
 <label>Target country or market</label>
 <input id="aiLocation" placeholder="e.g. Nigeria, Africa, worldwide">
@@ -80,9 +603,11 @@ footer{text-align:center;color:#8092ab;padding:25px;font-size:12px}
 <label>Marketing budget</label>
 <input id="aiBudget" placeholder="e.g. No budget, $50/month">
 </div>
+
 </div>
 
 <div class="row">
+
 <div>
 <label>Main goal</label>
 <select id="aiObjective">
@@ -99,6 +624,7 @@ footer{text-align:center;color:#8092ab;padding:25px;font-size:12px}
 <label>Preferred platforms</label>
 <input id="aiPlatforms" placeholder="Facebook, Instagram, TikTok">
 </div>
+
 </div>
 
 <label>Additional information</label>
@@ -113,276 +639,629 @@ Generate My Customer Acquisition Plan
 <div id="aiPlanOutput" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#081a31;border:1px solid #345071;border-radius:10px;padding:16px;margin-top:15px;line-height:1.7"></div>
 
 </form>
+
 </div>
-<div class="card full"><h2>Your campaigns</h2>
-<div id="campaignList" class="muted">Loading campaigns…</div></div>
-</div></section></main><footer>Celebrating Lives Everyday · KULZZY AI GLOBAL MARKETING MACHINE</footer><script>
+
+
+<!-- CAMPAIGN HISTORY -->
+
+<div class="card full">
+
+<h2>Your campaigns</h2>
+
+<div id="campaignList" class="muted">
+Loading campaigns…
+</div>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+Celebrating Lives Everyday · KULZZY AI GLOBAL MARKETING MACHINE
+</footer>
+
+
+<script>
+
 let registering=false;
 let currentUser=null;
 
-/* CLOUDflare WORKER API CONNECTION */
-const API_BASE = "https://kulzzy-ai-global-marketing-machine.donshangti2.workers.dev";
+const API_BASE="https://kulzzy-ai-global-marketing-machine.donshangti2.workers.dev";
 
-let sessionToken = sessionStorage.getItem("kulzzy_session_token") || "";
+let sessionToken=sessionStorage.getItem("kulzzy_session_token")||"";
 
 const $=id=>document.getElementById(id);
 
-async function api(path,opts={}) {
-  const headers = {
-    "Content-Type":"application/json",
-    ...(opts.headers || {})
-  };
 
-  if(sessionToken) {
-    headers.Authorization = "Bearer " + sessionToken;
-  }
+// CLOUDINARY SETTINGS
 
-  const response = await fetch(API_BASE + "/api" + path, {
-    ...opts,
-    headers,
-    credentials:"omit"
-  });
+const CLOUDINARY_CLOUD_NAME="s4j0x7dk";
+const CLOUDINARY_UPLOAD_PRESET="kulzzy_global_products";
 
-  let data={};
 
-  try {
-    data=await response.json();
-  } catch {}
+// API CONNECTION
 
-  if(!response.ok) {
-    if(response.status===401) {
-      sessionToken="";
-      sessionStorage.removeItem("kulzzy_session_token");
-    }
+async function api(path,opts={}){
 
-    throw Error(data.error || "Request failed");
-  }
-
-  return data;
-}
-
-function saveSession(data) {
-  if(data.sessionToken) {
-    sessionToken=data.sessionToken;
-    sessionStorage.setItem("kulzzy_session_token",sessionToken);
-  }
-}
-
-function authMode() {
-  registering=!registering;
-  $('authTitle').textContent=registering?'Create your business account':'Welcome back';
-  $('authBtn').textContent=registering?'Create account':'Sign in';
-  $('registerFields').classList.toggle('hidden',!registering);
-  $('switchText').textContent=registering?'Already have an account?':'New here?';
-  $('switchAuth').textContent=registering?'Sign in':'Create an account';
-  $('password').autocomplete=registering?'new-password':'current-password';
-  $('authMsg').textContent='';
-}
-
-$('switchAuth').onclick=e=>{
-  e.preventDefault();
-  authMode();
+const headers={
+"Content-Type":"application/json",
+...(opts.headers||{})
 };
 
-$('authBtn').onclick=async()=>{
-  const button=$('authBtn');
-
-  try {
-    button.disabled=true;
-    $('authMsg').textContent='Please wait…';
-
-    const body={
-      email:$('email').value.trim(),
-      password:$('password').value
-    };
-
-    if(registering) {
-      body.businessName=$('business').value.trim();
-    }
-
-    const data=await api(
-      registering?'/register':'/login',
-      {
-        method:'POST',
-        body:JSON.stringify(body)
-      }
-    );
-
-    saveSession(data);
-    currentUser=data.user;
-    showDashboard();
-
-  } catch(e) {
-    $('authMsg').textContent=e.message;
-  } finally {
-    button.disabled=false;
-  }
-};
-
-$('logoutBtn').onclick=async()=>{
-  try {
-    await api('/logout',{method:'POST'});
-  } catch(e) {}
-
-  sessionToken="";
-  sessionStorage.removeItem("kulzzy_session_token");
-  currentUser=null;
-  location.reload();
-};
-
-function showDashboard() {
-  $('auth').classList.add('hidden');
-  $('dashboard').classList.remove('hidden');
-  $('logoutBtn').classList.remove('hidden');
-  $('accountType').textContent=currentUser.role==='admin'?'Admin':'Client';
-  loadCampaigns();
+if(sessionToken){
+headers.Authorization="Bearer "+sessionToken;
 }
 
-async function loadCampaigns() {
-  try {
-    const data=await api('/campaigns');
+const response=await fetch(API_BASE+"/api"+path,{
+...opts,
+headers,
+credentials:"omit"
+});
 
-    $('campaignCount').textContent=data.campaigns.length;
+let data={};
 
-    $('campaignList').innerHTML=data.campaigns.length
-      ?data.campaigns.map(c=>`
-        <div class="campaign">
-          <strong>${esc(c.name)}</strong>
-          <div class="muted">
-            ${esc(c.objective)} ·
-            ${esc(c.target_type)} ·
-            ${esc(c.duration)} ·
-            ${new Date(c.created_at).toLocaleDateString()}
-          </div>
-          <div>
-            ${(c.platforms||[]).map(p=>`<span class="pill">${esc(p)}</span>`).join('')}
-          </div>
-        </div>
-      `).join('')
-      :'No campaigns yet. Create your first campaign above.';
+try{
+data=await response.json();
+}catch{}
 
-  } catch(e) {
-    $('campaignList').textContent=e.message;
-  }
+if(!response.ok){
+
+if(response.status===401){
+sessionToken="";
+sessionStorage.removeItem("kulzzy_session_token");
 }
 
-function esc(s) {
-  return String(s??'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
+throw Error(data.error||"Request failed");
 }
 
-$('targetType').onchange=()=>{
-  $('continentWrap').classList.toggle(
-    'hidden',
-    $('targetType').value!=='continent'
-  );
+return data;
+}
 
-  $('countryWrap').classList.toggle(
-    'hidden',
-    $('targetType').value!=='countries'
-  );
+
+function saveSession(data){
+
+if(data.sessionToken){
+sessionToken=data.sessionToken;
+sessionStorage.setItem("kulzzy_session_token",sessionToken);
+}
+
+}
+
+
+// AUTHENTICATION
+
+function authMode(){
+
+registering=!registering;
+
+$("authTitle").textContent=registering?"Create your business account":"Welcome back";
+
+$("authBtn").textContent=registering?"Create account":"Sign in";
+
+$("registerFields").classList.toggle("hidden",!registering);
+
+$("switchText").textContent=registering?"Already have an account?":"New here?";
+
+$("switchAuth").textContent=registering?"Sign in":"Create an account";
+
+$("password").autocomplete=registering?"new-password":"current-password";
+
+$("authMsg").textContent="";
+}
+
+
+$("switchAuth").onclick=e=>{
+e.preventDefault();
+authMode();
 };
 
-$('createCampaign').onsubmit=async e=>{
-  e.preventDefault();
 
-  $('campaignMsg').textContent='Saving…';
+$("authBtn").onclick=async()=>{
 
-  const target=$('targetType').value;
+const button=$("authBtn");
 
-  const continents=[
-    ...document.querySelectorAll('#continents input:checked')
-  ].map(x=>x.value);
+try{
 
-  const platforms=[
-    ...document.querySelectorAll('input[name=platform]:checked')
-  ].map(x=>x.value);
+button.disabled=true;
+$("authMsg").textContent="Please wait…";
 
-  try {
-    await api('/campaigns',{
-      method:'POST',
-      body:JSON.stringify({
-        name:$('campaignName').value,
-        objective:$('objective').value,
-        duration:$('duration').value,
-        targetType:target,
-        continents,
-        countries:$('countries').value.split(',').map(x=>x.trim()).filter(Boolean),
-        language:$('language').value,
-        ageRange:$('age').value,
-        interests:$('interests').value,
-        platforms,
-        brief:$('brief').value
-      })
-    });
-
-    $('campaignMsg').textContent='Campaign saved successfully.';
-
-    e.target.reset();
-    $('targetType').dispatchEvent(new Event('change'));
-    loadCampaigns();
-
-  } catch(err) {
-    $('campaignMsg').textContent=err.message;
-  }
+const body={
+email:$("email").value.trim(),
+password:$("password").value
 };
+
+if(registering){
+body.businessName=$("business").value.trim();
+}
+
+const data=await api(
+registering?"/register":"/login",
+{
+method:"POST",
+body:JSON.stringify(body)
+}
+);
+
+saveSession(data);
+currentUser=data.user;
+
+showDashboard();
+
+}catch(e){
+
+$("authMsg").textContent=e.message;
+
+}finally{
+
+button.disabled=false;
+
+}
+
+};
+
+
+$("logoutBtn").onclick=async()=>{
+
+try{
+await api("/logout",{method:"POST"});
+}catch(e){}
+
+sessionToken="";
+sessionStorage.removeItem("kulzzy_session_token");
+currentUser=null;
+
+location.reload();
+
+};
+
+
+// DASHBOARD
+
+function showDashboard(){
+
+$("auth").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("logoutBtn").classList.remove("hidden");
+
+$("accountType").textContent=currentUser.role==="admin"?"Admin":"Client";
+
+loadCampaigns();
+loadProducts();
+
+}
+
+
+// SAFE HTML
+
+function esc(s){
+
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+
+}
+
+
+// CAMPAIGN HISTORY
+
+async function loadCampaigns(){
+
+try{
+
+const data=await api("/campaigns");
+
+$("campaignCount").textContent=data.campaigns.length;
+
+$("campaignList").innerHTML=data.campaigns.length
+
+?data.campaigns.map(c=>`
+
+<div class="campaign">
+
+<strong>${esc(c.name)}</strong>
+
+<div class="muted">
+${esc(c.objective)} ·
+${esc(c.target_type)} ·
+${esc(c.duration)} ·
+${new Date(c.created_at).toLocaleDateString()}
+</div>
+
+<div>
+${(c.platforms||[]).map(p=>`<span class="pill">${esc(p)}</span>`).join("")}
+</div>
+
+</div>
+
+`).join("")
+
+:"No campaigns yet. Create your first campaign above.";
+
+}catch(e){
+
+$("campaignList").textContent=e.message;
+
+}
+
+}
+
+
+// TARGET LOCATION
+
+$("targetType").onchange=()=>{
+
+$("continentWrap").classList.toggle(
+"hidden",
+$("targetType").value!=="continent"
+);
+
+$("countryWrap").classList.toggle(
+"hidden",
+$("targetType").value!=="countries"
+);
+
+};
+
+
+// SAVE CAMPAIGN
+
+$("createCampaign").onsubmit=async e=>{
+
+e.preventDefault();
+
+$("campaignMsg").textContent="Saving…";
+
+const target=$("targetType").value;
+
+const continents=[
+...document.querySelectorAll("#continents input:checked")
+].map(x=>x.value);
+
+const platforms=[
+...document.querySelectorAll("input[name=platform]:checked")
+].map(x=>x.value);
+
+try{
+
+await api("/campaigns",{
+
+method:"POST",
+
+body:JSON.stringify({
+
+name:$("campaignName").value,
+
+objective:$("objective").value,
+
+duration:$("duration").value,
+
+targetType:target,
+
+continents,
+
+countries:$("countries").value.split(",").map(x=>x.trim()).filter(Boolean),
+
+language:$("language").value,
+
+ageRange:$("age").value,
+
+interests:$("interests").value,
+
+platforms,
+
+brief:$("brief").value
+
+})
+
+});
+
+$("campaignMsg").textContent="Campaign saved successfully.";
+
+e.target.reset();
+
+$("targetType").dispatchEvent(new Event("change"));
+
+loadCampaigns();
+
+}catch(err){
+
+$("campaignMsg").textContent=err.message;
+
+}
+
+};
+
+
+// ==========================================
+// PRODUCT UPLOAD AND PRODUCT LIBRARY
+// ==========================================
+
+
+// LOAD SAVED PRODUCTS
+
+async function loadProducts(){
+
+const list=$("productList");
+
+try{
+
+const data=await api("/products");
+
+const products=data.products||[];
+
+if(!products.length){
+
+list.textContent="No products uploaded yet. Add your first product above.";
+
+return;
+
+}
+
+list.innerHTML=`
+
+<div class="product-grid">
+
+${products.map(p=>`
+
+<article class="product-item">
+
+${p.media_url?`
+<img src="${esc(p.media_url)}" alt="${esc(p.title)}" loading="lazy">
+`:""}
+
+<strong>${esc(p.title)}</strong>
+
+<div class="price">
+${esc(p.currency||"USD")} ${esc(p.price||"")}
+</div>
+
+<p>${esc(p.description||"")}</p>
+
+${p.product_url?`
+<a href="${esc(p.product_url)}" target="_blank" rel="noopener" style="color:var(--gold2)">
+View product link
+</a>
+`:""}
+
+</article>
+
+`).join("")}
+
+</div>
+
+`;
+
+}catch(e){
+
+list.textContent=e.message;
+
+}
+
+}
+
+
+// UPLOAD PRODUCT IMAGE AND SAVE PRODUCT
+
+$("productForm").onsubmit=async e=>{
+
+e.preventDefault();
+
+const button=$("saveProductBtn");
+const status=$("productStatus");
+const file=$("productImage").files[0];
+
+if(!file){
+
+status.textContent="Please choose a product image.";
+
+return;
+
+}
+
+const allowedTypes=[
+"image/jpeg",
+"image/png",
+"image/webp"
+];
+
+if(!allowedTypes.includes(file.type)){
+
+status.textContent="Choose a JPG, PNG or WebP image.";
+
+return;
+
+}
+
+if(file.size>10*1024*1024){
+
+status.textContent="The image must be 10 MB or smaller.";
+
+return;
+
+}
+
+button.disabled=true;
+
+try{
+
+// UPLOAD IMAGE TO CLOUDINARY
+
+status.textContent="Uploading product image…";
+
+const uploadData=new FormData();
+
+uploadData.append("file",file);
+
+uploadData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+
+uploadData.append("folder","kulzzy-global-products");
+
+const uploadResponse=await fetch(
+
+`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+
+{
+method:"POST",
+body:uploadData
+}
+
+);
+
+const uploaded=await uploadResponse.json();
+
+if(!uploadResponse.ok||!uploaded.secure_url){
+
+throw Error(uploaded.error?.message||"Cloudinary image upload failed.");
+
+}
+
+
+// SAVE PRODUCT DETAILS TO YOUR WORKER
+
+status.textContent="Image uploaded. Saving product details…";
+
+await api("/products",{
+
+method:"POST",
+
+body:JSON.stringify({
+
+title:$("productTitle").value.trim(),
+
+description:$("productDescription").value.trim(),
+
+price:$("productPrice").value.trim(),
+
+currency:$("productCurrency").value,
+
+productUrl:$("productUrl").value.trim(),
+
+mediaUrl:uploaded.secure_url,
+
+mediaType:"image",
+
+cloudinaryPublicId:uploaded.public_id||""
+
+})
+
+});
+
+
+status.textContent="Product uploaded and saved successfully!";
+
+e.target.reset();
+
+await loadProducts();
+
+}catch(err){
+
+status.textContent=err.message;
+
+}finally{
+
+button.disabled=false;
+
+}
+
+};
+
+
 // ==========================================
 // AI CUSTOMER ACQUISITION PLANNER
 // ==========================================
 
-$('acquisitionForm').onsubmit = async e => {
-    e.preventDefault();
+$("acquisitionForm").onsubmit=async e=>{
 
-    const button = $('aiGenerateBtn');
-    const status = $('aiStatus');
-    const output = $('aiPlanOutput');
+e.preventDefault();
 
-    button.disabled = true;
-    status.textContent = 'AI is preparing your customer acquisition plan. Please wait...';
-    output.textContent = '';
+const button=$("aiGenerateBtn");
+const status=$("aiStatus");
+const output=$("aiPlanOutput");
 
-    try {
-        const data = await api('/ai/acquisition-plan', {
-            method: 'POST',
-            body: JSON.stringify({
-                industry: $('aiIndustry').value,
-                product: $('aiProduct').value,
-                targetCustomers: $('aiCustomers').value,
-                targetLocation: $('aiLocation').value,
-                budget: $('aiBudget').value,
-                objective: $('aiObjective').value,
-                platforms: $('aiPlatforms').value,
-                additionalInformation: $('aiAdditional').value
-            })
-        });
+button.disabled=true;
 
-        output.textContent = data.plan || 'No plan was returned. Please try again.';
-        status.textContent = 'Your customer acquisition plan is ready!';
+status.textContent="AI is preparing your customer acquisition plan. Please wait…";
 
-    } catch (err) {
-        status.textContent = err.message;
-    } finally {
-        button.disabled = false;
-    }
+output.textContent="";
+
+try{
+
+const data=await api("/ai/acquisition-plan",{
+
+method:"POST",
+
+body:JSON.stringify({
+
+industry:$("aiIndustry").value,
+
+product:$("aiProduct").value,
+
+targetCustomers:$("aiCustomers").value,
+
+targetLocation:$("aiLocation").value,
+
+budget:$("aiBudget").value,
+
+objective:$("aiObjective").value,
+
+platforms:$("aiPlatforms").value,
+
+additionalInformation:$("aiAdditional").value
+
+})
+
+});
+
+output.textContent=data.plan||"No plan was returned. Please try again.";
+
+status.textContent="Your customer acquisition plan is ready!";
+
+}catch(err){
+
+status.textContent=err.message;
+
+}finally{
+
+button.disabled=false;
+
+}
+
 };
-/* RESTORE EXISTING SESSION */
+
+
+// RESTORE EXISTING SESSION
+
 (async()=>{
-  if(!sessionToken) return;
 
-  try {
-    const data=await api('/me');
-    currentUser=data.user;
-    showDashboard();
+if(!sessionToken)return;
 
-  } catch(e) {
-    sessionToken="";
-    sessionStorage.removeItem("kulzzy_session_token");
-  }
+try{
+
+const data=await api("/me");
+
+currentUser=data.user;
+
+showDashboard();
+
+}catch(e){
+
+sessionToken="";
+
+sessionStorage.removeItem("kulzzy_session_token");
+
+}
+
 })();
-</script></body>
+
+</script>
+
+</body>
 </html>
