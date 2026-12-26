@@ -49,7 +49,73 @@ footer{text-align:center;color:#8092ab;padding:25px;font-size:12px}
 <button type="submit" style="margin-top:15px">Save campaign</button><div id="campaignMsg" class="muted" role="status"></div>
 </form></div>
 <div class="card side"><h2>Campaign readiness</h2><p class="muted">This first release saves your campaign plan securely. Social publishing, media storage, AI generation and paid-ad connections will be added in later stages.</p><div class="notice">Social platforms require account authorisation and approved API access. Audience targeting options vary by platform and local rules.</div><h2 style="margin-top:20px">Next upgrades</h2><p class="muted">AI copy studio · Media library · Scheduling · Social connections · Analytics · Country reports</p></div>
-<div class="card full"><h2>Your campaigns</h2><div id="campaignList" class="muted">Loading campaigns…</div></div>
+<div class="card full" id="acquisitionPlanner">
+<h2>AI Customer Acquisition Planner</h2>
+<p class="muted">Tell the AI about your business. It will help you identify potential customers, reach suitable markets and convert enquiries into sales.</p>
+
+<form id="acquisitionForm">
+
+<div class="row">
+<div>
+<label>Business industry</label>
+<input id="aiIndustry" required placeholder="e.g. Fashion, technology, education">
+</div>
+
+<div>
+<label>Product or service</label>
+<input id="aiProduct" required placeholder="What do you sell or offer?">
+</div>
+</div>
+
+<label>Who do you want as customers?</label>
+<input id="aiCustomers" placeholder="e.g. parents, retailers, companies">
+
+<div class="row">
+<div>
+<label>Target country or market</label>
+<input id="aiLocation" placeholder="e.g. Nigeria, Africa, worldwide">
+</div>
+
+<div>
+<label>Marketing budget</label>
+<input id="aiBudget" placeholder="e.g. No budget, $50/month">
+</div>
+</div>
+
+<div class="row">
+<div>
+<label>Main goal</label>
+<select id="aiObjective">
+<option>Get more paying customers</option>
+<option>Generate leads and enquiries</option>
+<option>Increase online sales</option>
+<option>Find business clients</option>
+<option>Enter new countries</option>
+<option>Grow brand awareness</option>
+</select>
+</div>
+
+<div>
+<label>Preferred platforms</label>
+<input id="aiPlatforms" placeholder="Facebook, Instagram, TikTok">
+</div>
+</div>
+
+<label>Additional information</label>
+<textarea id="aiAdditional" placeholder="Tell us about your business and its challenges."></textarea>
+
+<button type="submit" id="aiGenerateBtn" style="margin-top:15px">
+Generate My Customer Acquisition Plan
+</button>
+
+<div id="aiStatus" class="muted" role="status"></div>
+
+<div id="aiPlanOutput" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#081a31;border:1px solid #345071;border-radius:10px;padding:16px;margin-top:15px;line-height:1.7"></div>
+
+</form>
+</div>
+<div class="card full"><h2>Your campaigns</h2>
+<div id="campaignList" class="muted">Loading campaigns…</div></div>
 </div></section></main><footer>Celebrating Lives Everyday · KULZZY AI GLOBAL MARKETING MACHINE</footer><script>
 let registering=false;
 let currentUser=null;
