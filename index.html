@@ -331,7 +331,45 @@ $('createCampaign').onsubmit=async e=>{
     $('campaignMsg').textContent=err.message;
   }
 };
+// ==========================================
+// AI CUSTOMER ACQUISITION PLANNER
+// ==========================================
 
+$('acquisitionForm').onsubmit = async e => {
+    e.preventDefault();
+
+    const button = $('aiGenerateBtn');
+    const status = $('aiStatus');
+    const output = $('aiPlanOutput');
+
+    button.disabled = true;
+    status.textContent = 'AI is preparing your customer acquisition plan. Please wait...';
+    output.textContent = '';
+
+    try {
+        const data = await api('/ai/acquisition-plan', {
+            method: 'POST',
+            body: JSON.stringify({
+                industry: $('aiIndustry').value,
+                product: $('aiProduct').value,
+                targetCustomers: $('aiCustomers').value,
+                targetLocation: $('aiLocation').value,
+                budget: $('aiBudget').value,
+                objective: $('aiObjective').value,
+                platforms: $('aiPlatforms').value,
+                additionalInformation: $('aiAdditional').value
+            })
+        });
+
+        output.textContent = data.plan || 'No plan was returned. Please try again.';
+        status.textContent = 'Your customer acquisition plan is ready!';
+
+    } catch (err) {
+        status.textContent = err.message;
+    } finally {
+        button.disabled = false;
+    }
+};
 /* RESTORE EXISTING SESSION */
 (async()=>{
   if(!sessionToken) return;
